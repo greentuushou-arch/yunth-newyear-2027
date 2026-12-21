@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="flashy.css?v=4">
+<link rel="stylesheet" href="flashy.css?v=7">
 </head>
 <body class="is-cd">
 
@@ -55,7 +55,7 @@
       <li><span class="g-p"><b>2,027</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>1</b>枚</span></span></li>
       <li><span class="g-p"><b>8,888</b>円以上で</span><span class="g-v">美白<sup>※1</sup>シートマスク<span class="g-n"><b>3</b>枚</span></span></li>
     </ul>
-    <p class="fv-omk"><span>1/1〜1/3のご注文に</span>開運おみくじを同梱</p>
+    <p class="fv-omk"><span>1/1〜1/3 店内全品のご注文に</span>開運おみくじを同梱<small>先着3,000名様</small></p>
     <div class="cd cd--ny" data-cd>
       <p class="cd-lb" data-cd-lb></p>
       <div class="cd-t" data-cd-t></div>
@@ -72,6 +72,24 @@
       <p class="note">※クーポンは獲得が必要です。</p>
     </section>
 
+    <!-- ▼ 開運おみくじ(同梱のおみくじ画像＋既存バナーの内容) -->
+    <section class="sec sec-omk" id="omikuji" aria-labelledby="omkHead">
+      <p class="pre">2027年の運試し！</p>
+      <h2 class="h2 omk-h" id="omkHead"><span class="omk-h__g">開運</span>おみくじ</h2>
+      <p class="omk-lim">先着<b>3,000</b>名様</p>
+      <figure class="omk-card"><img src="images/omikuji-card.webp" alt="開運 運試し！Yunthくじ HAPPY NEW YEAR 2027" width="1000" height="605" loading="lazy"></figure>
+      <p class="omk-lead">全<b>4</b>種のクーポンおみくじ</p>
+      <ul class="omk-kuji" aria-label="おみくじの種類">
+        <li><span>大吉</span></li><li><span>中吉</span></li><li><span>小吉</span></li><li><span class="sm">福来る賞</span></li>
+      </ul>
+      <p class="omk-hit">いずれかのクーポンが当たる！</p>
+      <dl class="omk-pd">
+        <div data-s="2026-12-26T00:00" data-e="2027-01-01T00:00"><dt><span class="g"><span class="d">12/26</span><span class="w">(土)</span></span><span class="sep">〜</span><span class="g"><span class="d">12/31</span><span class="w">(木)</span></span></dt><dd>対象商品は<b>福袋のみ</b></dd></div>
+        <div data-s="2027-01-01T00:00" data-e="2027-01-04T00:00"><dt><span class="g"><span class="d">1/1</span><span class="w">(金)</span></span><span class="sep">〜</span><span class="g"><span class="d">1/3</span><span class="w">(日)</span></span></dt><dd><b>店内全品</b>対象</dd></div>
+      </dl>
+      <p class="note">※なくなり次第終了。商品お届け時におみくじが同梱されます。<br>※対象期間内の1回のご注文につき、1枚が同梱されます。<br>※クーポンには有効期限があります。</p>
+    </section>
+
     <!-- ▼ お年玉 -->
     <section class="sec sec-gift" id="otoshidama" aria-labelledby="giftHead">
       <p class="pre" data-gift-pre></p>
@@ -85,15 +103,6 @@
       </div>
       <p class="gift-dt" data-period="gift"></p>
       <p class="note">対象商品一覧の<span class="mk-in">お年玉</span>マークの商品が対象です。<br>生VC美白<sup>※1</sup>美容液<sup>＊</sup>は1/5(火)9:59までのご注文が対象です。</p>
-
-      <div class="omk">
-        <div class="omk-pk" aria-hidden="true"><span class="omk-slip"><i>開運</i><b>大吉</b></span></div>
-        <div class="omk-tx">
-          <h3>開運おみくじを同梱</h3>
-          <p class="omk-dt" data-period="omk"></p>
-          <p>期間中のご注文に、Yunthの開運おみくじを入れてお届けします。<span class="nw">2027年の運だめしに。</span></p>
-        </div>
-      </div>
     </section>
 
     <!-- ▼ 対象商品 -->
@@ -134,6 +143,7 @@
   <p class="rail-ttl">メニュー</p>
   <ul class="rail-nav">
     <li><a href="#coupon">クーポン</a></li>
+    <li><a href="#omikuji">開運おみくじ</a></li>
     <li><a href="#otoshidama">お年玉プレゼント</a></li>
     <li><a href="#items">対象商品</a></li>
     <li><a href="#caution">ご注意</a></li>
@@ -147,7 +157,7 @@
   <a class="bar-btn" href="#coupon">クーポン</a>
 </nav>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 <script src="fx.js?v=1"></script>
 </body>
 </html>

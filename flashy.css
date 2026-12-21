@@ -143,3 +143,40 @@ body{background:var(--r3);color:#fff}
 .n-when{font-size:8cqi}
 .n-off{font-size:13.4cqi}
 .n-cp{font-size:9.6cqi}
+
+/* ── 開運おみくじ ── */
+.sec-omk{background:var(--r3)}
+.sec-gift{background:var(--r2)}
+.sec-items{background:var(--r3)}
+.omk-h{font-size:clamp(34px,10vw,48px);letter-spacing:.08em}
+.omk-h__g{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.22em;margin-right:.06em}
+.omk-lim{display:inline-block;margin-top:10px;padding:2px 18px;font-weight:700;font-size:19px;border-top:1px solid #e2b75e;border-bottom:1px solid #e2b75e}
+.omk-lim b{font-family:"Jost",sans-serif;font-weight:500;font-size:44px;line-height:1.1;margin:0 4px;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.omk-card{margin:20px auto 0;max-width:520px}
+.omk-card img{width:100%;border-radius:4px;box-shadow:0 0 0 3px #e9c06a,0 0 0 4px #fff2c8,0 14px 28px rgba(60,0,10,.35)}
+.omk-lead{margin-top:26px;font-weight:700;font-size:21px}
+.omk-lead b{font-family:"Jost",sans-serif;font-weight:500;font-size:40px;line-height:1;margin:0 2px;
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.omk-kuji{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px auto 0;max-width:460px}
+.omk-kuji li{--z:5px;aspect-ratio:3/4;background:#fff;color:var(--r2);display:flex;align-items:center;justify-content:center;position:relative;
+  filter:drop-shadow(0 0 6px rgba(255,214,120,.5));
+  -webkit-mask:linear-gradient(#000 0 0) center/100% calc(100% - 2*var(--z)) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) var(--z) repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) var(--z) repeat-x;
+          mask:linear-gradient(#000 0 0) center/100% calc(100% - 2*var(--z)) no-repeat,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/calc(2*var(--z)) var(--z) repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) var(--z) repeat-x}
+.omk-kuji li::before{content:"";position:absolute;left:0;right:0;top:var(--z);height:10px;background:repeating-linear-gradient(90deg,rgba(233,33,58,.16) 0 2px,transparent 2px 5px)}
+.omk-kuji span{writing-mode:vertical-rl;font-weight:700;font-size:clamp(20px,5.6vw,26px);letter-spacing:.12em;line-height:1;margin-top:6px}
+.omk-hit{margin-top:12px;font-weight:700;font-size:20px;color:var(--gl)}
+.omk-pd{margin:22px auto 0;max-width:520px;border-bottom:1px solid rgba(247,226,164,.5)}
+.omk-pd>div{display:grid;gap:2px;padding:12px 8px;border-top:1px solid rgba(247,226,164,.5);position:relative}
+.omk-pd dt{font-size:18px}
+.omk-pd dt .d{font-size:1.25em}
+.omk-pd dd{font-weight:700;font-size:20px}
+.omk-pd dd b{color:var(--gl);font-weight:700;margin:0 .1em}
+.omk-pd .is-on{background:rgba(255,255,255,.1)}
+.omk-pd .is-on::before{content:"開催中";position:absolute;left:8px;top:50%;transform:translateY(-50%);background:var(--gold-grad);color:var(--r3);font-weight:700;font-size:14px;padding:2px 8px;border-radius:3px}
+.omk-pd .is-end{opacity:.5}
+.fv-omk small{display:block;font-size:15px;font-weight:500;color:var(--gl)}
+@media (max-width:420px){ .omk-pd .is-on::before{position:static;transform:none;justify-self:center;margin-bottom:4px} }
+.omk-kuji li{aspect-ratio:5/7}
+.omk-kuji span{letter-spacing:.06em;font-size:clamp(19px,5.2vw,25px)}
+.omk-kuji span.sm{font-size:clamp(16px,4.4vw,21px);letter-spacing:0}
