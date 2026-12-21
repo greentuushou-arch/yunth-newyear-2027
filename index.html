@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="flashy.css?v=1">
 </head>
 <body class="is-cd">
 
@@ -17,7 +18,8 @@
 
   <!-- ▼ 年末FV（12/31 23:59まで）: 1包ずつのカウントダウン -->
   <header class="fv fv-cd only-cd">
-    <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo-ink.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
+    <canvas class="fx" aria-hidden="true"></canvas>
+    <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
     <p class="fv-lead">今年もありがとうございました。</p>
     <h1 class="fv-ttl"><span class="yr">2026</span><span class="nm">COUNTDOWN</span></h1>
     <p class="fv-dt" data-period="cd"></p>
@@ -33,6 +35,7 @@
 
   <!-- ▼ 年始FV（1/1 0:00から） -->
   <header class="fv fv-ny only-ny">
+    <canvas class="fx" aria-hidden="true"></canvas>
     <a class="fv-logo" href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
     <p class="fv-lead">あけましておめでとうございます</p>
     <h1 class="fv-ttl"><span class="nm">HAPPY NEW YEAR</span><span class="yr">2027</span></h1>
@@ -108,7 +111,7 @@
   </section>
 
   <footer class="foot">
-    <a href="https://www.rakuten.co.jp/yunth/"><img src="images/logo-ink.png" alt="Yunth" width="903" height="300" loading="lazy"></a>
+    <a href="https://www.rakuten.co.jp/yunth/"><img src="images/logo.png" alt="Yunth" width="903" height="300" loading="lazy"></a>
     <a class="btn btn--line" href="https://www.rakuten.co.jp/yunth/">Yunth 楽天市場店トップへ</a>
     <a class="foot-law" href="https://www.rakuten.co.jp/yunth/info.html">特定商取引法に基づく表記</a>
   </footer>
@@ -116,7 +119,7 @@
 
 <!-- ▼ PC 両脇 -->
 <aside class="rail rail-l" aria-label="セール">
-  <a href="https://www.rakuten.co.jp/yunth/"><img class="rail-logo" src="images/logo-ink.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
+  <a href="https://www.rakuten.co.jp/yunth/"><img class="rail-logo" src="images/logo.png" alt="Yunth 楽天市場店トップへ" width="903" height="300"></a>
   <p class="rail-sign only-cd"><span>2026</span>COUNTDOWN</p>
   <p class="rail-sign only-ny"><span>2027</span>HAPPY NEW YEAR</p>
   <div class="rail-cd"><p data-cd-lb></p><p class="rail-cd__t" data-cd-mini></p></div>
@@ -138,6 +141,7 @@
   <a class="bar-btn" href="#coupon">クーポン</a>
 </nav>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
+<script src="fx.js?v=1"></script>
 </body>
 </html>

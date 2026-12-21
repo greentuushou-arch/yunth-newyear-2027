@@ -1,0 +1,123 @@
+/* 派手版: style.css の上に重ねる。Yunthの赤 × 金箔 × 白
+   (落ち着いた版は plain.html = style.css だけ) */
+:root{
+  --r1:#e0213a;   /* 明るい赤 */
+  --r2:#c8102e;   /* Yunth 赤 */
+  --r3:#9f0a22;   /* 深い紅 */
+  --gl:#f7e2a4;
+  --gold-grad:linear-gradient(180deg,#fff6d2 0%,#f4d683 38%,#c99234 62%,#f1d17e 84%,#fff1c2 100%);
+  --gold-line:linear-gradient(90deg,#b8862f,#f7e3a3 30%,#d0a04a 55%,#fff0c0 75%,#b8862f);
+}
+body{background:var(--r3);color:#fff}
+.page{background:var(--r2);box-shadow:none}
+.warn{color:rgba(255,255,255,.85);background:var(--r3)}
+
+/* 金箔の文字 */
+.fv .yr,.rail-sign span,.g-p b,.g-v b,.gift-tb dt b,.gift-tb dd b,.rail-cd__t,.bar-cd b{
+  background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.fv .yr{background-size:100% 100%;animation:goldshine 5s ease-in-out infinite}
+@keyframes goldshine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+
+/* ── FV 共通 ── */
+.fv{overflow:hidden;isolation:isolate}
+.fv>*{position:relative;z-index:1}
+.fv>.fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.fv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--gold-line);z-index:2}
+
+/* 年末FV: 赤のグラデーション＋金 */
+.fv-cd{background:linear-gradient(180deg,var(--r1) 0%,var(--r2) 50%,var(--r3) 100%);color:#fff;padding-bottom:28px}
+.fv-cd .fv-lead{color:#fff}
+.fv-cd .yr{font-size:clamp(84px,27vw,150px);font-weight:500;line-height:.95}
+.fv-cd .nm{color:#fff;font-size:clamp(42px,12.6vw,76px);font-weight:600;margin-top:0}
+.fv-dt{border-color:rgba(247,226,164,.7);color:#fff}
+.fv-cd .cd-lb{color:var(--gl)}
+.fv-cd .pk,.cd--ny .pk{filter:drop-shadow(0 0 7px rgba(255,214,120,.55))}
+.pk b{animation:none}
+.pk.tick b{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.fv-next{margin:22px 0 0;background:#fff;border-radius:6px;overflow:hidden;color:var(--ink);
+  box-shadow:0 0 0 3px #e9c06a,0 0 0 4px #fff2c8}
+.fv-next p{padding:10px 14px 10px 0}
+
+/* 年始FV */
+.fv-ny{background:linear-gradient(180deg,var(--r1) 0%,var(--r2) 55%,var(--r3) 100%)}
+.fv-ny .yr{font-size:clamp(100px,33vw,190px);font-weight:500}
+.fv-cp{box-shadow:inset 0 0 0 3px #e9c06a}
+.fv-gift{border-color:rgba(247,226,164,.6)}
+.fv-gift li+li{border-color:rgba(247,226,164,.6)}
+.cd--ny .cd-lb{color:var(--gl)}
+.fv-note{color:rgba(255,255,255,.85)}
+
+/* ── セクション: 赤のベタ地を交互に ── */
+.sec{padding:52px 20px 52px;color:#fff}
+.sec-cp{background:var(--r2)}
+.sec-gift{background:var(--r3)}
+.sec-items{background:var(--r2)}
+.sec+.sec{border-top:1px solid rgba(247,226,164,.35)}
+.pre{color:var(--gl)}
+.h2{color:#fff;font-size:clamp(27px,7.4vw,36px)}
+.h2::after{content:"";display:block;width:64px;height:3px;margin:10px auto 0;background:var(--gold-line)}
+.note{color:rgba(255,255,255,.88)}
+
+/* クーポン札: 白＋金の縁、メインは光が走る */
+.tk{color:var(--ink)}
+.tk--main{border:none;box-shadow:inset 0 0 0 3px #e2b75e;
+  background:#fff linear-gradient(105deg,transparent 38%,rgba(255,226,150,.55) 50%,transparent 62%) no-repeat;
+  background-size:260% 100%;animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+.tk--main::before,.tk--main::after{background:var(--r2);border-color:#e2b75e;border-width:3px}
+.tk--item{border:none;box-shadow:inset 0 0 0 2px #e2b75e}
+.tk-r{border-left-color:rgba(185,141,69,.6)}
+.st--on{background:var(--r2)}
+.btn--cp{background:var(--r2);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.btn--cp.is-off{background:#e6d6d6;box-shadow:none}
+
+/* お年玉 */
+.gift-img{border-radius:6px;box-shadow:0 0 0 3px #e9c06a}
+.gift-tb div{border-color:rgba(247,226,164,.45)!important}
+.gift-tb dt,.gift-tb dd,.gift-dt{color:#fff}
+.mk-in{background:#fff;color:var(--r2)}
+.omk{border-color:rgba(247,226,164,.45)}
+.omk-pk{background:var(--gold-grad)}
+.omk-slip{border-color:#e2b75e}
+.omk-tx h3{color:#fff}
+.omk-dt{color:var(--gl)}
+
+/* 対象商品: 白いカード */
+.grid{gap:14px 12px}
+.it{background:#fff;border-radius:6px;overflow:hidden;padding-bottom:12px;color:var(--ink);transition:transform .2s}
+.it:hover{transform:translateY(-3px)}
+.it-of{width:auto;margin:10px 10px 0;align-self:stretch}
+.it-nm{padding:0 8px}
+.mk{background:var(--gold-grad);color:var(--r3);box-shadow:0 0 0 2px #fff}
+
+/* ご注意・フッター */
+.caution{margin:0;padding:36px 20px 0;border:none;background:var(--r3);color:#fff}
+.anno{color:rgba(255,255,255,.85)}
+.page{padding-bottom:64px;background:var(--r3)}
+.foot{margin:0;padding:36px 20px 0;color:#fff}
+.btn--line{border-color:#e9c06a;color:#fff}
+.foot-law{color:#fff}
+
+/* SP 下部バー */
+.bar{background:var(--r3);border-top:2px solid #e2b75e;color:#fff}
+.bar-btn{background:var(--gold-grad);color:var(--r3)}
+
+/* PC 両脇 */
+@media (min-width:1180px){
+  body,.is-ny{background:var(--r3)}
+  .page{padding-bottom:0}
+  .rail{color:#fff}
+  .rail-logo{filter:none!important}
+  .rail-sign{color:#fff!important;font-size:32px}
+  .rail-sign span{font-size:84px}
+  .rail-cd{color:#fff!important}
+  .rail-ttl{color:var(--gl)!important}
+  .rail-nav,.rail-nav a{border-color:rgba(247,226,164,.45)!important;color:#fff!important}
+  .rail-nav a:hover{color:var(--gl)!important}
+  .rail-r .btn{background:var(--gold-grad)!important;color:var(--r3)!important}
+  .rail>.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .fv .yr,.tk--main,.pk.tick b{animation:none}
+}

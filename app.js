@@ -112,6 +112,7 @@
     mode = t < T.ny ? 'cd' : 'ny';
     document.body.classList.toggle('is-cd', mode === 'cd');
     document.body.classList.toggle('is-ny', mode === 'ny');
+    document.dispatchEvent(new CustomEvent('yunth:mode', { detail: mode }));
     document.title = mode === 'cd' ? 'Yunth 2026 COUNTDOWN｜年末年始のお得' : 'Yunth 2027 HAPPY NEW YEAR｜新年のお得';
 
     $$('[data-off]').forEach(function (el) { var a = el.dataset.off.split(','); el.innerHTML = off(a[0], a[1]); });
