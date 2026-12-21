@@ -20,6 +20,7 @@
   var LINKS = { c20: '', fuku: '', boost: '', trial: '', diary: '' };
 
   var ITEM_URL = 'https://item.rakuten.co.jp/yunth/';
+  var NOTE = '<p class="cp-note">※【公式】Yunth Store<span class="nw">楽天市場店で使用可能。</span></p>';
   var S1 = '<sup>※1</sup>', S2 = '<sup>※2</sup>', QD = '<sup>＊</sup>';
 
   /* 個別クーポン(写真つきの札) */
@@ -126,9 +127,9 @@
     $('[data-coupon="c20"]').innerHTML =
       '<div class="tk-l">' + badge(T.ny, T.end) +
         '<p class="tk-lb">対象商品に使える</p>' +
-        '<p class="tk-v">' + off('20', '%') + '<span class="tk-w">クーポン</span></p>' +
+        '<p class="tk-v">' + off('20', '%') + '<span class="tk-w">クーポン<sup>※</sup></span></p>' +
         '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
-        '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' +
+        '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE +
       '</div>' + btn('c20', T.ny, T.end);
 
     /* 個別クーポン */
@@ -138,10 +139,10 @@
         '<div class="tk-r">' +
           (c.s ? badge(c.s, c.e) : '<p class="st st--on">' + c.lead + '</p>') +
           '<p class="tk-nm"><a href="' + ITEM_URL + c.code + '/" target="_blank" rel="noopener">' + c.name + '</a></p>' +
-          '<p class="tk-v">' + off(c.off[0], c.off[1]) + '<span class="tk-w">クーポン</span></p>' +
+          '<p class="tk-v">' + off(c.off[0], c.off[1]) + '<span class="tk-w">クーポン<sup>※</sup></span></p>' +
           (c.s ? '<p class="tk-dt">' + span(c.s, c.e) + '</p>' : '') +
           (c.plus ? '<p class="tk-plus">' + c.plus + '</p>' : '') +
-          (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') +
+          (c.note ? '<p class="tk-note">' + c.note + '</p>' : '') + NOTE +
           btn(c.key, c.s, c.e) +
         '</div></div>';
     }).join('');

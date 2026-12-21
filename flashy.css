@@ -121,3 +121,25 @@ body{background:var(--r3);color:#fff}
 @media (prefers-reduced-motion:reduce){
   .fv .yr,.tk--main,.pk.tick b{animation:none}
 }
+
+/* ── FV予告枠(見本のバランス): 写真左・文字右を大きく ── */
+.fv-next{container-type:inline-size;grid-template-columns:44% minmax(0,1fr);align-items:stretch}
+.fv-next img{width:100%;height:100%;object-fit:cover}
+.fv-next__tx{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqi 2cqi 3cqi 0;color:var(--r2);line-height:1.05}
+.n-when{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:600;font-size:8.6cqi;letter-spacing:-.01em;white-space:nowrap}
+.n-lb{font-weight:700;font-size:max(15px,5cqi);margin-top:2.4cqi;white-space:nowrap}
+.n-off{font-family:"Jost",sans-serif;font-weight:600;font-size:14.6cqi;letter-spacing:-.03em;line-height:1;margin-top:1.4cqi;white-space:nowrap}
+.n-cp{font-weight:700;font-size:10.4cqi;letter-spacing:.02em;white-space:nowrap}
+.n-cp sup,.tk-w sup,.fv-cp__w sup{font-size:.42em;top:.1em;margin-left:.05em}
+.cp-note{font-size:14px;line-height:1.5;color:rgba(59,42,44,.85);margin-top:8px;font-weight:400;letter-spacing:0}
+.fv-next .cp-note{margin-top:2.4cqi}
+@media (min-width:600px){ .fv-next .cp-note{font-size:15px} }
+/* カウントダウンの包を幅いっぱいに */
+.fv-cd .cd-t{gap:clamp(8px,2.6vw,14px)}
+.fv-cd .pk{width:min(23%,140px)}
+.tk--main .cp-note{margin-top:4px}
+.tk--item .cp-note{margin-top:6px}
+.fv-next__tx{padding:4cqi 3cqi 3cqi 1cqi}
+.n-when{font-size:8cqi}
+.n-off{font-size:13.4cqi}
+.n-cp{font-size:9.6cqi}
