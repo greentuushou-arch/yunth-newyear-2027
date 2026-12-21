@@ -196,3 +196,46 @@ body{background:var(--r3);color:#fff}
 .h2::after{background:linear-gradient(90deg,#b8862f,#f7e3a3 30%,#d0a04a 55%,#fff0c0 75%,#b8862f) 0 0/200% 100%;animation:lineshine 3s linear infinite}
 @keyframes lineshine{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){ .streamer,.h2::after{animation:none} }
+
+/* ── クーポン札 v2: 切り込みは本当に欠ける形(線を横切らない)・写真は札の中に収める ── */
+.tk{background:none!important;box-shadow:none!important;animation:none!important;border:none!important}
+.tk--main{padding:0;--n:13px}
+.tk--main::before,.tk--main::after{display:none}
+.tk-top,.tk-bot{background:#fff;position:relative}
+.tk-top{padding:22px 20px 14px;border-top:5px solid #e2b75e;
+  background:#fff linear-gradient(105deg,transparent 38%,rgba(255,226,150,.5) 50%,transparent 62%) no-repeat;background-size:260% 100%;animation:shine 4.5s ease-in-out infinite;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+.tk-bot{padding:14px 20px 22px;border-bottom:5px solid #e2b75e;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+.tk-top .tk-v{margin:8px 0 0}
+.tk-bot::before{content:"";position:absolute;left:calc(var(--n) + 6px);right:calc(var(--n) + 6px);top:0;border-top:2px dashed rgba(185,141,69,.55)}
+.tk-bot .tk-dt{border-top:none;padding-top:2px}
+/* 個別クーポン: 写真側と文字側を切り込みで分ける */
+.tk--item{--n:11px;display:grid;grid-template-columns:36% minmax(0,1fr);align-items:stretch}
+.tk-img{background:#fff;display:flex;align-items:center;justify-content:center;padding:12px 6px 12px 12px;border-top:4px solid #e2b75e;border-bottom:4px solid #e2b75e;
+  -webkit-mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk-img img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:3px}
+.tk-r{background:#fff;border-left:none!important;border-top:4px solid #e2b75e;border-bottom:4px solid #e2b75e;position:relative;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk-r::before{content:"";position:absolute;left:0;top:calc(var(--n) + 4px);bottom:calc(var(--n) + 4px);border-left:2px dashed rgba(185,141,69,.55)}
+/* 年始FVの札も線を外して切り込みだけに */
+.fv-cp{box-shadow:none;border-top:5px solid #e2b75e;border-bottom:5px solid #e2b75e}
+/* 金のリボンは使わない */
+.streamer{display:none}
+/* スマホは写真を上・文字を下に積む(細い列で写真が小さくならないように) */
+@media (max-width:599px){
+  .tk--item{grid-template-columns:1fr}
+  .tk-img{padding:14px 14px 10px;border-bottom:none;
+    -webkit-mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat;
+            mask:radial-gradient(circle var(--n) at 0 100%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 100%,#0000 98%,#000) right/51% 100% no-repeat}
+  .tk-img img{width:auto;height:180px;max-width:100%}
+  .tk-r{border-top:none;padding:16px 18px 18px;
+    -webkit-mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat;
+            mask:radial-gradient(circle var(--n) at 0 0,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 0,#0000 98%,#000) right/51% 100% no-repeat}
+  .tk-r::before{left:calc(var(--n) + 6px);right:calc(var(--n) + 6px);top:0;bottom:auto;border-left:none;border-top:2px dashed rgba(185,141,69,.55)}
+  .tk--item .tk-v{flex-direction:row;gap:8px}
+}

@@ -16,20 +16,6 @@
   });
 
 
-  /* FVの上に金のリボンを吊るす(左右) */
-  var RIB = '<svg viewBox="0 0 120 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#a8772a"/><stop offset=".35" stop-color="#f7e3a3"/><stop offset=".6" stop-color="#d4a447"/><stop offset="1" stop-color="#fff1c2"/></linearGradient></defs>' +
-    '<path d="M40 0C52 40 14 58 30 92S88 120 70 160 12 190 34 230 96 252 74 292 26 330 50 378" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round"/>' +
-    '<path d="M86 0C94 28 70 44 82 70S112 92 100 120" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round"/>' +
-    '<rect x="8" y="128" width="10" height="5" rx="1" fill="#f4d683" transform="rotate(30 13 130)"/><rect x="96" y="196" width="10" height="5" rx="1" fill="#e0b04f" transform="rotate(-20 101 198)"/><rect x="14" y="300" width="9" height="5" rx="1" fill="#fff1bf" transform="rotate(50 18 302)"/></svg>';
-  [].forEach.call(document.querySelectorAll('.fv'), function (fv, fi) {
-    ['l', 'r'].forEach(function (side) {
-      var d = document.createElement('span');
-      d.className = 'streamer streamer--' + side;
-      d.innerHTML = RIB.replace('id="rg"', 'id="rg' + side + fi + '"').replace(/url\(#rg\)/g, 'url(#rg' + side + fi + ')');
-      fv.insertBefore(d, fv.firstChild);
-    });
-  });
-
   if (reduce) return;
 
   /* PC両脇にもキャンバスを置く */

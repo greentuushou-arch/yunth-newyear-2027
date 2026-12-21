@@ -132,12 +132,14 @@
 
     /* メインの20%OFFクーポン */
     $('[data-coupon="c20"]').innerHTML =
-      '<div class="tk-l">' + badge(T.ny, T.end) +
+      '<div class="tk-top">' + badge(T.ny, T.end) +
         '<p class="tk-lb">対象商品に使える</p>' +
         '<p class="tk-v">' + off('20', '%') + '<span class="tk-w">クーポン<sup>※</sup></span></p>' +
+      '</div><div class="tk-bot">' +
         '<p class="tk-dt">' + span(T.ny, T.end) + '</p>' +
         '<p class="tk-sub">生VC美白' + S1 + '美容液' + QD + 'は1/5(火)9:59まで</p>' + NOTE +
-      '</div>' + btn('c20', T.ny, T.end);
+        btn('c20', T.ny, T.end) +
+      '</div>';
 
     /* 個別クーポン */
     $('[data-coupons]').innerHTML = COUPONS.map(function (c) {
