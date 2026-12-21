@@ -180,3 +180,19 @@ body{background:var(--r3);color:#fff}
 .omk-kuji li{aspect-ratio:5/7}
 .omk-kuji span{letter-spacing:.06em;font-size:clamp(19px,5.2vw,25px)}
 .omk-kuji span.sm{font-size:clamp(16px,4.4vw,21px);letter-spacing:0}
+
+/* ── 中央カラムの両脇に金の線(2本) ── */
+@media (min-width:700px){
+  .page{box-shadow:-3px 0 0 #dcb15a,3px 0 0 #dcb15a,-9px 0 0 var(--r3),9px 0 0 var(--r3),-10px 0 0 #f3d88f,10px 0 0 #f3d88f}
+}
+
+/* ── 金のリボン(おみくじカードと同じモチーフ) ── */
+.streamer{position:absolute;top:-14px;width:clamp(70px,19vw,120px);height:auto;z-index:0;pointer-events:none;transform-origin:50% 0;animation:sway 5.5s ease-in-out infinite}
+.streamer--l{left:-8px}
+.streamer--r{right:-8px;transform:scaleX(-1);animation-name:sway-r;animation-delay:-2.2s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes sway-r{0%,100%{transform:scaleX(-1) rotate(-3deg)}50%{transform:scaleX(-1) rotate(4deg)}}
+/* 見出し下の金線に光が走る */
+.h2::after{background:linear-gradient(90deg,#b8862f,#f7e3a3 30%,#d0a04a 55%,#fff0c0 75%,#b8862f) 0 0/200% 100%;animation:lineshine 3s linear infinite}
+@keyframes lineshine{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){ .streamer,.h2::after{animation:none} }
